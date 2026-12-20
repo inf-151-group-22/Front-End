@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Wallet - Authentification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+ 
+    <!-- ========== ECRAN 1 : CONNEXION ========== -->
+    <section id="login" class="screen active">
+      <div class="logo"><img src="logo.png" alt="Logo"></div>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">EMAIL</label>
+        <input type="email" id="loginEmail" placeholder="exemple@mail.com" autocomplete="email">
+ 
+        <label for="loginPassword">MOT DE PASSE</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPassword" autocomplete="current-password">
+          <button type="button" class="eye" data-toggle="loginPassword" aria-label="Afficher le mot de passe">&#128065;</button>
+        </div>
+ 
+        <a href="#" class="forgot" id="forgotLink">Mot de passe oublié ?</a>
+ 
+        <p class="error" id="loginError"></p>
+        <button type="submit" class="btn">SE CONNECTER</button>
+      </form>
+      <p class="switch">Pas encore de compte ? <a href="#" data-goto="signup">S'INSCRIRE</a></p>
+      <p class="switch"><a href="#" data-goto="admin">Espace administrateur</a></p>
+      <p class="simulation">DONNÉES FICTIVES - SIMULATION</p>
+    </section>
+ 
+    <!-- ========== ECRAN 2 : INSCRIPTION ========== -->
+    <section id="signup" class="screen">
+      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <form id="signupForm" novalidate>
+        <label for="suName">NOM ET PRÉNOM</label>
+        <input type="text" id="suName" autocomplete="name">
+ 
+        <label for="suEmail">EMAIL</label>
+        <input type="email" id="suEmail" autocomplete="email">
+ 
+        <label for="suPhone">TÉLÉPHONE</label>
+        <input type="tel" id="suPhone" placeholder="6XXXXXXXX" autocomplete="tel">
+ 
+        <label for="suPass">MOT DE PASSE</label>
+        <div class="pass-wrap">
+          <input type="password" id="suPass" autocomplete="new-password">
+          <button type="button" class="eye" data-toggle="suPass" aria-label="Afficher le mot de passe">&#128065;</button>
+        </div>
+ 
+        <label for="suPass2">CONFIRMER LE MOT DE PASSE</label>
+        <div class="pass-wrap">
+          <input type="password" id="suPass2" autocomplete="new-password">
+          <button type="button" class="eye" data-toggle="suPass2" aria-label="Afficher le mot de passe">&#128065;</button>
+        </div>
+ 
+        <fieldset>
+          <legend>RÔLE</legend>
+          <label class="radio"><input type="radio" name="role" value="marchand"> Marchand</label>
+          <label class="radio"><input type="radio" name="role" value="client"> Client</label>
+        </fieldset>
+ 
+        <p class="error" id="signupError"></p>
+        <button type="submit" class="btn">S'INSCRIRE</button>
+      </form>
+      <p class="switch">Déjà un compte ? <a href="#" data-goto="login">SE CONNECTER</a></p>
+      <p class="simulation">DONNÉES FICTIVES - SIMULATION</p>
+    </section>
+ 
+    <!-- ========== ECRAN 3 : ADMINISTRATEUR ========== -->
+    <section id="admin" class="screen">
+      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <form id="adminForm" novalidate>
+        <label for="adName">NOM ET PRÉNOM</label>
+        <input type="text" id="adName">
+ 
+        <label for="adEmail">EMAIL</label>
+        <input type="email" id="adEmail">
+ 
+        <label for="adPhone">TÉLÉPHONE</label>
+        <input type="tel" id="adPhone" placeholder="6XXXXXXXX">
+ 
+        <label for="adPass">MOT DE PASSE</label>
+        <div class="pass-wrap">
+          <input type="password" id="adPass">
+          <button type="button" class="eye" data-toggle="adPass" aria-label="Afficher le mot de passe">&#128065;</button>
+        </div>
+ 
+        <label for="adPass2">CONFIRMER LE MOT DE PASSE</label>
+        <div class="pass-wrap">
+          <input type="password" id="adPass2">
+          <button type="button" class="eye" data-toggle="adPass2" aria-label="Afficher le mot de passe">&#128065;</button>
+        </div>
+ 
+        <label for="adKey">IDENTIFIANT ADMINISTRATEUR</label>
+        <input type="text" id="adKey" placeholder="Clé fournie par l'administrateur principal">
+ 
+        <p class="error" id="adminError"></p>
+        <button type="submit" class="btn">S'INSCRIRE</button>
+      </form>
+      <p class="switch">Déjà un compte ? <a href="#" data-goto="login">SE CONNECTER</a></p>
+      <p class="simulation">DONNÉES FICTIVES - SIMULATION</p>
+    </section>
+ 
+    <!-- ========== ECRAN 4 : ACCUEIL ========== -->
+    <section id="home" class="screen">
+      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <h2>Bienvenue, <span id="homeName"></span></h2>
+      <p class="role-badge" id="homeRole"></p>
+      <p class="center">Votre solde (fictif) : <strong>0 FCFA</strong></p>
+      <button type="button" class="btn" id="logoutBtn">SE DÉCONNECTER</button>
+      <p class="simulation">DONNÉES FICTIVES - SIMULATION</p>
+    </section>
+ 
+  </main>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
