@@ -19,12 +19,13 @@
         <label for="loginPassword">MOT DE PASSE</label>
         <div class="pass-wrap">
           <input type="password" id="loginPassword" autocomplete="current-password">
-          <button type="button" class="eye" data-toggle="loginPassword" aria-label="Afficher le mot de passe">&#128065;</button>
+          <button type="button" class="eye" data-toggle="loginPassword" aria-label="Afficher le mot de passe" aria-pressed="false">&#128065;</button>
         </div>
  
         <a href="#" class="forgot" id="forgotLink">Mot de passe oublié ?</a>
  
-        <p class="error" id="loginError"></p>
+        <p class="message" id="loginMessage" role="status" aria-live="polite"></p>
+        <p class="error" id="loginError" role="alert" aria-live="polite"></p>
         <button type="submit" class="btn">SE CONNECTER</button>
       </form>
       <p class="switch">Pas encore de compte ? <a href="#" data-goto="signup">S'INSCRIRE</a></p>
@@ -34,7 +35,7 @@
  
     <!-- ========== ECRAN 2 : INSCRIPTION ========== -->
     <section id="signup" class="screen">
-      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <div class="logo"><img src="logo.png" alt="Logo"></div>
       <form id="signupForm" novalidate>
         <label for="suName">NOM ET PRÉNOM</label>
         <input type="text" id="suName" autocomplete="name">
@@ -47,14 +48,16 @@
  
         <label for="suPass">MOT DE PASSE</label>
         <div class="pass-wrap">
-          <input type="password" id="suPass" autocomplete="new-password">
-          <button type="button" class="eye" data-toggle="suPass" aria-label="Afficher le mot de passe">&#128065;</button>
+          <input type="password" id="suPass" autocomplete="new-password" aria-describedby="suPassHint">
+          <button type="button" class="eye" data-toggle="suPass" aria-label="Afficher le mot de passe" aria-pressed="false">&#128065;</button>
         </div>
+        <p class="hint" id="suPassHint">Au moins 8 caractères.</p>
+        <div class="strength" id="suStrength" aria-hidden="true"><span></span></div>
  
         <label for="suPass2">CONFIRMER LE MOT DE PASSE</label>
         <div class="pass-wrap">
           <input type="password" id="suPass2" autocomplete="new-password">
-          <button type="button" class="eye" data-toggle="suPass2" aria-label="Afficher le mot de passe">&#128065;</button>
+          <button type="button" class="eye" data-toggle="suPass2" aria-label="Afficher le mot de passe" aria-pressed="false">&#128065;</button>
         </div>
  
         <fieldset>
@@ -63,7 +66,7 @@
           <label class="radio"><input type="radio" name="role" value="client"> Client</label>
         </fieldset>
  
-        <p class="error" id="signupError"></p>
+        <p class="error" id="signupError" role="alert" aria-live="polite"></p>
         <button type="submit" class="btn">S'INSCRIRE</button>
       </form>
       <p class="switch">Déjà un compte ? <a href="#" data-goto="login">SE CONNECTER</a></p>
@@ -72,33 +75,35 @@
  
     <!-- ========== ECRAN 3 : ADMINISTRATEUR ========== -->
     <section id="admin" class="screen">
-      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <div class="logo"><img src="logo.png" alt="Logo"></div>
       <form id="adminForm" novalidate>
         <label for="adName">NOM ET PRÉNOM</label>
-        <input type="text" id="adName">
+        <input type="text" id="adName" autocomplete="name">
  
         <label for="adEmail">EMAIL</label>
-        <input type="email" id="adEmail">
+        <input type="email" id="adEmail" autocomplete="email">
  
         <label for="adPhone">TÉLÉPHONE</label>
-        <input type="tel" id="adPhone" placeholder="6XXXXXXXX">
+        <input type="tel" id="adPhone" placeholder="6XXXXXXXX" autocomplete="tel">
  
         <label for="adPass">MOT DE PASSE</label>
         <div class="pass-wrap">
-          <input type="password" id="adPass">
-          <button type="button" class="eye" data-toggle="adPass" aria-label="Afficher le mot de passe">&#128065;</button>
+          <input type="password" id="adPass" autocomplete="new-password" aria-describedby="adPassHint">
+          <button type="button" class="eye" data-toggle="adPass" aria-label="Afficher le mot de passe" aria-pressed="false">&#128065;</button>
         </div>
+        <p class="hint" id="adPassHint">Au moins 8 caractères.</p>
+        <div class="strength" id="adStrength" aria-hidden="true"><span></span></div>
  
         <label for="adPass2">CONFIRMER LE MOT DE PASSE</label>
         <div class="pass-wrap">
-          <input type="password" id="adPass2">
-          <button type="button" class="eye" data-toggle="adPass2" aria-label="Afficher le mot de passe">&#128065;</button>
+          <input type="password" id="adPass2" autocomplete="new-password">
+          <button type="button" class="eye" data-toggle="adPass2" aria-label="Afficher le mot de passe" aria-pressed="false">&#128065;</button>
         </div>
  
         <label for="adKey">IDENTIFIANT ADMINISTRATEUR</label>
-        <input type="text" id="adKey" placeholder="Clé fournie par l'administrateur principal">
+        <input type="text" id="adKey" placeholder="Clé fournie par l'administrateur principal" autocomplete="off">
  
-        <p class="error" id="adminError"></p>
+        <p class="error" id="adminError" role="alert" aria-live="polite"></p>
         <button type="submit" class="btn">S'INSCRIRE</button>
       </form>
       <p class="switch">Déjà un compte ? <a href="#" data-goto="login">SE CONNECTER</a></p>
@@ -107,11 +112,25 @@
  
     <!-- ========== ECRAN 4 : ACCUEIL ========== -->
     <section id="home" class="screen">
-      <div class="logo"><img src="D:\perfect\frontend\logo.png" alt="Logo"></div>
+      <div class="logo"><img src="logo.png" alt="Logo"></div>
       <h2>Bienvenue, <span id="homeName"></span></h2>
       <p class="role-badge" id="homeRole"></p>
-      <p class="center">Votre solde (fictif) : <strong>0 FCFA</strong></p>
-      <button type="button" class="btn" id="logoutBtn">SE DÉCONNECTER</button>
+
+      <div class="balance-card">
+        <p class="balance-label">Solde disponible (fictif)</p>
+        <p class="balance-amount">0 FCFA</p>
+        <p class="balance-meta" id="homePhone"></p>
+      </div>
+
+      <div class="actions-grid">
+        <button type="button" class="action-btn" data-demo="Dépôt">Dépôt</button>
+        <button type="button" class="action-btn" data-demo="Transfert">Transfert</button>
+        <button type="button" class="action-btn" data-demo="Historique">Historique</button>
+      </div>
+
+      <p class="account-info" id="homeEmail"></p>
+      <p class="message" id="homeMessage" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-secondary" id="logoutBtn">SE DÉCONNECTER</button>
       <p class="simulation">DONNÉES FICTIVES - SIMULATION</p>
     </section>
  
@@ -120,4 +139,3 @@
   <script src="script.js"></script>
 </body>
 </html>
- 
